@@ -1,0 +1,117 @@
+@if (comment(); as c) {
+  <div class="cm" [class.cm--root]="depth() === 0">
+    <div class="cm__row">
+      <div class="cm__avatar">
+        <app-user-avatar
+          [name]="c.author?.display_name || c.author?.username || 'U'"
+          [avatarUrl]="c.author?.avatar_url ?? null"
+          [anon]="!c.author"
+          [size]="depth() === 0 ? 36 : 32" />
+      </div>
+
+      <div class="cm__main">
+        <div class="cm__head">
+          @if (c.author) {
+            <a
+              class="cm__name"
+              [routerLink]="['/u', c.author.username]">{{ authorName() }}</a>
+            <span class="cm__handle">{{ authorHandle() }}</span>
+          } @else {
+            <span class="cm__name cm__name--anon">Anonymous</span>
+            @if (c.anon_id) {
+              <span class="cm__anon-id">#{{ c.anon_id }}</span>
+            }
+          }
+          <span class="cm__dot">·</span>
+          <time
+            class="cm__time"
+            [attr.datetime]="c.created_at"
+            [title]="c.created_at">{{ c.created_at | timeAgo }}</time>
+        </div>
+
+        @if (editOpen()) {
+          <textarea
+            class="w-textarea cm__editor"
+            rows="3"
+            name="editBody"
+            [ngModel]="editBody()"
+            (ngModelChange)="editBody.set($event)"></textarea>
+          <div class="cm__editor-actions">
+            <button type="button" class="w-btn w-btn--sm w-btn--ghost" (click)="cancelEdit()" [disabled]="busy()">Cancel</button>
+            <button type="button" class="w-btn w-btn--sm w-btn--primary" (click)="submitEdit()" [disabled]="busy()">Save</button>
+          </div>
+        } @else {
+          <p class="cm__text">{{ c.body }}</p>
+        }
+
+        <div class="cm__actions">
+          <app-vote-inline
+            [score]="c.score"
+            [myVote]="c.my_vote"
+            [disabled]="busy() || !isAuthenticated()"
+            (vote)="onVote($event)" />
+          @if (isAuthenticated()) {
+            <button
+              type="button"
+              class="cm__action"
+              (click)="openReply()"
+              [disabled]="busy()">
+              <app-icon name="message" [size]="14" />
+              <span>Reply</span>
+            </button>
+            @if (isOwner()) {
+              <button
+                type="button"
+                class="cm__action"
+                (click)="openEdit()"
+                [disabled]="busy()">Edit</button>
+              <button
+                type="button"
+                class="cm__action cm__action--danger"
+                (click)="onDelete()"
+                [disabled]="busy()">Delete</button>
+            }
+          }
+        </div>
+
+        @if (replyOpen()) {
+          <div class="cm__reply">
+            <textarea
+              class="w-textarea cm__editor"
+              rows="3"
+              name="replyBody"
+              placeholder="Write a reply…"
+              [ngModel]="replyBody()"
+              (ngModelChange)="replyBody.set($event)"></textarea>
+            <div class="cm__editor-actions">
+              <button type="button" class="w-btn w-btn--sm w-btn--ghost" (click)="cancelReply()" [disabled]="busy()">Cancel</button>
+              <button
+                type="button"
+                class="w-btn w-btn--sm w-btn--primary"
+                (click)="submitReply()"
+                [disabled]="busy() || !replyBody().trim()">Reply</button>
+            </div>
+          </div>
+        }
+
+        @if (error()) {
+          <p class="cm__error">{{ error() }}</p>
+        }
+      </div>
+    </div>
+
+    @if (hasReplies()) {
+      <div class="cm__replies">
+        @for (reply of c.replies; track reply.id) {
+          <app-comment-item
+            [comment]="reply"
+            [postId]="postId()"
+            [depth]="depth() + 1"
+            (replyAdded)="onReplyAdded($event)"
+            (changed)="onChildChanged($event)"
+            (removed)="onChildRemoved($event)" />
+        }
+      </div>
+    }
+  </div>
+}

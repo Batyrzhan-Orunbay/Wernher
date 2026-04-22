@@ -1,0 +1,70 @@
+@if (post(); as p) {
+  <article class="post-card">
+    <app-vote-pill
+      [score]="p.score"
+      [myVote]="p.my_vote"
+      [disabled]="voting()"
+      (vote)="onVote($event)" />
+
+    <div class="post-card__body">
+      <div class="post-card__meta">
+        <app-branch-chip [branch]="p.branch" />
+        <span class="post-card__dot">·</span>
+        @if (anon()) {
+          <span class="post-card__author post-card__author--anon">
+            <app-icon name="mask" [size]="14" />
+            Anonymous
+            @if (p.anon_id) {
+              <span class="post-card__anon-id">#{{ p.anon_id }}</span>
+            }
+          </span>
+        } @else {
+          <a
+            class="post-card__author"
+            [routerLink]="['/u', p.author!.username]">@{{ p.author!.username }}</a>
+        }
+        <span class="post-card__dot">·</span>
+        <time
+          class="post-card__time"
+          [attr.datetime]="p.created_at"
+          [title]="p.created_at">{{ p.created_at | timeAgo }}</time>
+      </div>
+
+      <a [routerLink]="['/p', p.id]" class="post-card__text">{{ p.body }}</a>
+
+      @if (p.media && p.media.length) {
+        <div class="post-card__media">
+          @for (m of p.media; track m.id) {
+            <img [src]="m.url" [alt]="'media'" />
+          }
+        </div>
+      }
+
+      <div class="post-card__actions">
+        <a class="post-card__action" [routerLink]="['/p', p.id]">
+          <app-icon name="message" [size]="16" />
+          <span>{{ p.comments_count }}</span>
+        </a>
+        <span class="post-card__action post-card__action--static" [title]="p.views_count + ' views'">
+          <app-icon name="eye" [size]="16" />
+          <span>{{ p.views_count }}</span>
+        </span>
+        <button type="button" class="post-card__action">
+          <app-icon name="share" [size]="16" />
+          <span>Share</span>
+        </button>
+        <button type="button" class="post-card__action">
+          <app-icon name="bookmark" [size]="16" />
+          <span>Save</span>
+        </button>
+        <button type="button" class="post-card__action post-card__action--more" aria-label="More">
+          <app-icon name="more" [size]="18" />
+        </button>
+      </div>
+
+      @if (error()) {
+        <p class="post-card__error">{{ error() }}</p>
+      }
+    </div>
+  </article>
+}

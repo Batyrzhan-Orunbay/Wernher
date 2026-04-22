@@ -1,0 +1,55 @@
+<header class="topbar">
+  <div class="topbar__logo">
+    <a routerLink="/" aria-label="Home">
+      <app-logo [size]="22" />
+    </a>
+  </div>
+
+  <div class="topbar__search">
+    <div class="topbar__search-box">
+      <app-icon name="search" [size]="18" />
+      <span>Search branches, posts, people…</span>
+      <span class="topbar__kbd">⌘ K</span>
+    </div>
+  </div>
+
+  <div class="topbar__actions">
+    @if (isAuthenticated()) {
+      <button type="button" class="topbar__icon-btn" aria-label="Notifications">
+        <app-icon name="bell" [size]="22" />
+        <span class="topbar__dot"></span>
+      </button>
+      <div class="topbar__user" (click)="toggleMenu()">
+        <app-user-avatar
+          [name]="user()?.display_name || ''"
+          [avatarUrl]="user()?.avatar_url ?? null"
+          [size]="32" />
+        <app-icon name="chev-down" [size]="16" />
+        @if (menuOpen()) {
+          <div class="topbar__menu" (click)="$event.stopPropagation()">
+            @if (user(); as u) {
+              <a
+                class="topbar__menu-item"
+                [routerLink]="['/u', u.username]"
+                (click)="closeMenu()">
+                Profile
+              </a>
+            }
+            <a
+              class="topbar__menu-item"
+              routerLink="/settings"
+              (click)="closeMenu()">Settings</a>
+            <div class="topbar__menu-sep"></div>
+            <button
+              type="button"
+              class="topbar__menu-item topbar__menu-item--danger"
+              (click)="onLogout()">Logout</button>
+          </div>
+        }
+      </div>
+    } @else {
+      <a routerLink="/login" class="w-btn w-btn--sm w-btn--ghost">Sign in</a>
+      <a routerLink="/register" class="w-btn w-btn--sm w-btn--primary">Sign up</a>
+    }
+  </div>
+</header>

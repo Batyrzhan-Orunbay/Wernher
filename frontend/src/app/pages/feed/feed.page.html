@@ -1,0 +1,26 @@
+<app-page-shell>
+  <div main class="w-col-640">
+    <app-composer />
+    <app-feed-tabs
+      [tabs]="visibleTabs"
+      [active]="tab()"
+      (change)="setTab($event)" />
+
+    @if (loading()) {
+      <p class="feed__status">Loading…</p>
+    } @else if (error()) {
+      <p class="feed__status feed__status--error">{{ error() }}</p>
+    } @else if (!items().length) {
+      <p class="feed__status">No posts yet.</p>
+    } @else {
+      @for (post of items(); track post.id) {
+        <app-post-card [post]="post" (changed)="onPostChanged($event)" />
+      }
+    }
+  </div>
+
+  <ng-container rail>
+    <app-popular-branches />
+    <app-about-card />
+  </ng-container>
+</app-page-shell>

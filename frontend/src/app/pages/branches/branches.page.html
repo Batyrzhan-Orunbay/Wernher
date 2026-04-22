@@ -1,0 +1,73 @@
+<app-page-shell>
+  <div main class="w-col-660">
+    <header class="bx__head">
+      <div>
+        <h1 class="bx__title">Branches</h1>
+        <div class="bx__subtitle">
+          Communities on Wernher. Official ones are seeded, the rest are made by students.
+        </div>
+      </div>
+      <button
+        type="button"
+        class="w-btn w-btn--md w-btn--primary"
+        (click)="onNewBranch()">
+        <app-icon name="plus" [size]="16" />
+        New branch
+      </button>
+    </header>
+
+    <app-feed-tabs
+      [tabs]="tabs"
+      [active]="filter()"
+      (change)="setFilter($event)" />
+
+    @if (loading()) {
+      <p class="bx__status">Loading…</p>
+    } @else if (error()) {
+      <p class="bx__status bx__status--error">{{ error() }}</p>
+    } @else if (!items().length) {
+      <p class="bx__status">No branches found.</p>
+    } @else {
+      <div class="bx__grid">
+        @for (b of items(); track b.id) {
+          <a class="bx__card" [routerLink]="['/b', b.slug]">
+            <app-branch-avatar
+              [slug]="b.slug"
+              [name]="b.name"
+              [size]="44"
+              [official]="b.is_official" />
+            <div class="bx__card-body">
+              <div class="bx__card-title-row">
+                <div class="bx__card-title">{{ b.name }}</div>
+                @if (b.is_official) {
+                  <span class="bx__card-check">
+                    <app-icon name="check-badge" [size]="13" />
+                  </span>
+                }
+              </div>
+              <div class="bx__card-meta">
+                @{{ b.slug }} · {{ b.subscribers_count.toLocaleString() }} members
+              </div>
+              <div class="bx__card-desc">{{ b.description }}</div>
+              @if (b.is_subscribed) {
+                <button
+                  type="button"
+                  class="w-btn w-btn--sm w-btn--secondary"
+                  (click)="onToggleSubscribe(b, $event)">Joined</button>
+              } @else {
+                <button
+                  type="button"
+                  class="w-btn w-btn--sm w-btn--dark"
+                  (click)="onToggleSubscribe(b, $event)">Join</button>
+              }
+            </div>
+          </a>
+        }
+      </div>
+    }
+  </div>
+
+  <ng-container rail>
+    <app-about-card />
+  </ng-container>
+</app-page-shell>

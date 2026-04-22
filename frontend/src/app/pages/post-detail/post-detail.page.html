@@ -1,0 +1,154 @@
+<app-page-shell>
+  <div main class="w-col-680">
+    @if (error()) {
+      <p class="pd__error">{{ error() }}</p>
+    }
+
+    @if (post(); as p) {
+      <button type="button" class="pd__back" (click)="goBack()">
+        <app-icon name="chev-left" [size]="14" />
+        Back to feed
+      </button>
+
+      <article class="pd__card">
+        <div class="pd__meta">
+          <app-branch-chip [branch]="p.branch" />
+          <span class="pd__dot">·</span>
+          @if (anon()) {
+            <app-user-avatar [anon]="true" [size]="24" />
+            <span class="pd__name">Anonymous</span>
+            @if (p.anon_id) {
+              <span class="pd__anon-id">#{{ p.anon_id }}</span>
+            }
+          } @else if (p.author) {
+            <app-user-avatar [name]="p.author.display_name" [size]="24" />
+            <a class="pd__name" [routerLink]="['/u', p.author.username]">{{ p.author.display_name }}</a>
+            <span class="pd__handle">&#64;{{ p.author.username }}</span>
+          }
+          <span class="pd__dot">·</span>
+          <time
+            class="pd__time"
+            [attr.datetime]="p.created_at"
+            [title]="p.created_at">{{ p.created_at | timeAgo }}</time>
+          @if (isAuthor()) {
+            <button type="button" class="pd__more" (click)="onDeletePost()" aria-label="Delete">
+              <app-icon name="more" [size]="18" />
+            </button>
+          }
+        </div>
+
+        <div class="pd__body">{{ p.body }}</div>
+
+        @if (p.media && p.media.length) {
+          <div class="pd__media">
+            @for (m of p.media; track m.id) {
+              <img [src]="m.url" alt="" />
+            }
+          </div>
+        }
+
+        <div class="pd__footer">
+          <app-vote-inline
+            [score]="p.score"
+            [myVote]="p.my_vote"
+            [disabled]="!isAuthenticated()"
+            (vote)="onVote($event)" />
+          <button type="button" class="pd__chip">
+            <app-icon name="message" [size]="16" />
+            <span>{{ p.comments_count }} comments</span>
+          </button>
+          <span class="pd__views" [title]="p.views_count + ' views'">
+            <app-icon name="eye" [size]="16" />
+            <span>{{ p.views_count }} views</span>
+          </span>
+          <button type="button" class="pd__action">
+            <app-icon name="share" [size]="16" />
+            <span>Share</span>
+          </button>
+          <button type="button" class="pd__action">
+            <app-icon name="bookmark" [size]="16" />
+            <span>Save</span>
+          </button>
+        </div>
+      </article>
+
+      @if (isAuthenticated()) {
+        <section class="pd__compose-wrap">
+          <div class="pd__compose-row">
+            <app-user-avatar
+              [name]="currentUser()?.display_name || ''"
+              [size]="36" />
+            <div class="pd__compose-col">
+              @if (composerOpen()) {
+                <textarea
+                  class="w-textarea"
+                  rows="3"
+                  name="newComment"
+                  [ngModel]="newCommentBody()"
+                  (ngModelChange)="newCommentBody.set($event)"
+                  placeholder="Share your thoughts…"></textarea>
+              } @else {
+                <button
+                  type="button"
+                  class="pd__compose-fake"
+                  (click)="composerOpen.set(true)">Share your thoughts…</button>
+              }
+              <div class="pd__compose-actions">
+                @if (composerOpen()) {
+                  <button
+                    type="button"
+                    class="w-btn w-btn--sm w-btn--ghost"
+                    (click)="composerOpen.set(false); newCommentBody.set('')">Cancel</button>
+                  <button
+                    type="button"
+                    class="w-btn w-btn--sm w-btn--primary"
+                    (click)="onSubmitComment()"
+                    [disabled]="posting() || !newCommentBody().trim()">
+                    {{ posting() ? 'Posting…' : 'Comment' }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+      } @else {
+        <section class="pd__signin-cta">
+          <a routerLink="/login">Sign in</a> to comment.
+        </section>
+      }
+
+      <section class="pd__comments">
+        <header class="pd__comments-head">
+          <div class="pd__comments-title">{{ p.comments_count }} comments</div>
+          <div class="pd__comments-sort">
+            <app-chip [active]="sort() === 'best'" (clicked)="setSort('best')">Best</app-chip>
+            <app-chip [active]="sort() === 'new'" (clicked)="setSort('new')">New</app-chip>
+            <app-chip [active]="sort() === 'old'" (clicked)="setSort('old')">Old</app-chip>
+          </div>
+        </header>
+        @if (loading()) {
+          <p class="pd__status">Loading comments…</p>
+        } @else if (!comments().length) {
+          <p class="pd__status">No comments yet.</p>
+        } @else {
+          @for (c of sortedComments(); track c.id) {
+            <app-comment-item
+              [comment]="c"
+              [postId]="p.id"
+              (replyAdded)="onReplyAdded($event)"
+              (changed)="onCommentChanged($event)"
+              (removed)="onCommentRemoved($event)" />
+          }
+        }
+      </section>
+    }
+  </div>
+
+  <ng-container rail>
+    @if (post(); as p) {
+      <app-branch-info-card
+        [branch]="p.branch"
+        [canSubscribe]="isAuthenticated()" />
+    }
+  </ng-container>
+</app-page-shell>

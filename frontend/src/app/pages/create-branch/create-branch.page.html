@@ -1,0 +1,92 @@
+<app-page-shell>
+  <div main class="w-col-640">
+    <h1 class="cb__title">Create a branch</h1>
+    <p class="cb__subtitle">
+      Pick a slug, give it a name, and set the vibe. Branches are the communities
+      others subscribe to.
+    </p>
+
+    <section class="w-card">
+      <form (ngSubmit)="onSubmit()" #f="ngForm">
+        <label class="w-label">
+          Slug
+          <div class="cb__slug-wrap">
+            <span class="cb__slug-prefix">@</span>
+            <input
+              type="text"
+              class="w-input cb__slug-input"
+              name="slug"
+              required
+              pattern="^[a-z0-9_]{3,40}$"
+              [ngModel]="slug()"
+              (ngModelChange)="slug.set($event)" />
+          </div>
+          <div class="w-help" [class.w-help--error]="slug() && !slugValid()">
+            @if (slug() && !slugValid()) {
+              Must be 3–40 chars: lowercase letters, digits, underscore.
+            } @else {
+              lowercase letters, digits, underscore — 3 to 40 chars
+            }
+          </div>
+        </label>
+
+        <label class="w-label" style="margin-top: 16px">
+          Name
+          <input
+            type="text"
+            class="w-input"
+            name="name"
+            required
+            [ngModel]="name()"
+            (ngModelChange)="name.set($event)" />
+        </label>
+
+        <label class="w-label" style="margin-top: 16px">
+          Description
+          <textarea
+            class="w-textarea"
+            rows="4"
+            name="description"
+            [ngModel]="description()"
+            (ngModelChange)="description.set($event)"></textarea>
+        </label>
+
+        @if (error()) {
+          <div class="cb__error">{{ error() }}</div>
+        }
+
+        <div class="cb__actions">
+          <button
+            type="submit"
+            class="w-btn w-btn--md w-btn--primary"
+            [disabled]="submitting() || !slugValid() || !name() || f.invalid">
+            {{ submitting() ? 'Creating…' : 'Create branch' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    @if (slug() && name() && slugValid()) {
+      <section class="w-card cb__preview">
+        <div class="cb__preview-title">Preview</div>
+        <div class="cb__preview-row">
+          <app-branch-avatar
+            [slug]="slug()"
+            [name]="name()"
+            [size]="44" />
+          <div>
+            <div class="cb__preview-name">{{ name() }}</div>
+            <div class="cb__preview-slug">@{{ slug() }}</div>
+          </div>
+        </div>
+        @if (description()) {
+          <p class="cb__preview-desc">{{ description() }}</p>
+        }
+      </section>
+    }
+  </div>
+
+  <ng-container rail>
+    <app-about-card />
+  </ng-container>
+</app-page-shell>

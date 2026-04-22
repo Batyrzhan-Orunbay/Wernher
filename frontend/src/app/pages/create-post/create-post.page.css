@@ -1,0 +1,220 @@
+.cp__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  min-height: 100%;
+  display: grid;
+  place-items: start center;
+  padding: 80px 32px;
+  z-index: 100;
+}
+
+.cp__modal {
+  width: 600px;
+  max-width: 100%;
+  background: var(--color-surface);
+  border-radius: 20px;
+  padding: 12px 20px 16px;
+  box-shadow: var(--shadow-lg);
+  animation: cp-fade 200ms var(--ease-out);
+}
+
+@keyframes cp-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cp__head {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin-bottom: 4px;
+}
+
+.cp__close {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  display: grid;
+  place-items: center;
+  margin-left: -6px;
+  transition: background 150ms var(--ease-out);
+}
+.cp__close:hover { background: var(--color-surface-muted); }
+
+.cp__drafts {
+  margin-left: auto;
+  color: var(--color-accent-500);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background 150ms var(--ease-out);
+}
+.cp__drafts:hover { background: var(--color-accent-50); }
+
+.cp__audience-row {
+  padding-left: 58px;
+  margin-bottom: 4px;
+  position: relative;
+}
+
+.cp__audience {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px 0 4px;
+  border-radius: 999px;
+  background: var(--color-accent-50);
+  color: var(--color-accent-500);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: background 150ms var(--ease-out);
+}
+.cp__audience:hover { background: var(--color-accent-100); }
+
+.cp__audience--incognito {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+.cp__audience--incognito:hover { background: var(--color-border); }
+
+.cp__picker {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 58px;
+  background: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  padding: 6px;
+  z-index: 5;
+  max-height: 280px;
+  overflow-y: auto;
+  min-width: 260px;
+}
+
+.cp__picker-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  text-align: left;
+  transition: background 150ms var(--ease-out);
+}
+.cp__picker-item:hover { background: var(--color-surface-muted); }
+.cp__picker-item.is-active { background: var(--color-accent-50); color: var(--color-accent-500); }
+
+.cp__picker-name { font-weight: 600; }
+.cp__picker-slug { color: var(--color-text-subtle); margin-left: auto; }
+
+.cp__row {
+  display: flex;
+  gap: 14px;
+  padding-top: 10px;
+}
+
+.cp__textwrap { flex: 1; min-width: 0; }
+
+.cp__textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  resize: none;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+  padding: 8px 0;
+  min-height: 160px;
+  font-family: inherit;
+}
+
+.cp__textarea::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.cp__hint {
+  padding-left: 58px;
+  margin-top: 8px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cp__error {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  font-size: 13px;
+  margin: 8px 0 0 58px;
+}
+
+.cp__divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 12px 0 10px 58px;
+}
+
+.cp__bottom {
+  display: flex;
+  align-items: center;
+  padding-left: 58px;
+}
+
+.cp__tools {
+  display: flex;
+  gap: 2px;
+  color: var(--color-accent-500);
+}
+
+.cp__tool {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--color-accent-500);
+  transition: background 150ms var(--ease-out);
+}
+.cp__tool:hover { background: var(--color-accent-50); }
+
+.cp__post {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cp__ring {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cp__count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.cp__ring--over .cp__count { color: var(--color-danger); }
+
+.cp__vsep {
+  width: 1px;
+  height: 24px;
+  background: var(--color-border);
+}

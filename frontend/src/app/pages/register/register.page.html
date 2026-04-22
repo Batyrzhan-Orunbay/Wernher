@@ -1,0 +1,76 @@
+<div class="auth">
+  <aside
+    class="auth__promo"
+    style="background-image: url('https://kbtu.edu.kz/images/kbtu_front_build.jpg')"></aside>
+
+  <section class="auth__panel">
+    <div class="auth__card">
+      <h2 class="auth__title">Create account</h2>
+      <p class="auth__desc">It takes 30 seconds. You can use a nickname.</p>
+
+      <form (ngSubmit)="onSubmit()" #f="ngForm">
+        <label class="w-label">
+          Username
+          <input
+            type="text"
+            class="w-input"
+            name="username"
+            required
+            minlength="3"
+            [ngModel]="username()"
+            (ngModelChange)="username.set($event)" />
+        </label>
+
+        <label class="w-label auth__label-row">
+          Email
+          <input
+            type="email"
+            class="w-input"
+            name="email"
+            required
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)" />
+        </label>
+
+        <label class="w-label auth__label-row">
+          Display name
+          <input
+            type="text"
+            class="w-input"
+            name="displayName"
+            required
+            [ngModel]="displayName()"
+            (ngModelChange)="displayName.set($event)" />
+        </label>
+
+        <label class="w-label auth__label-row">
+          Password
+          <input
+            type="password"
+            class="w-input"
+            name="password"
+            required
+            minlength="8"
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)" />
+        </label>
+
+        @if (error()) {
+          <div class="auth__error" style="margin-top: 14px">{{ error() }}</div>
+        }
+
+        <button
+          type="submit"
+          class="w-btn w-btn--lg w-btn--primary w-btn--full"
+          style="margin-top: 16px"
+          [disabled]="busy() || f.invalid">
+          {{ busy() ? 'Creating…' : 'Create account' }}
+        </button>
+
+        <div class="auth__switch">
+          Already have an account? <a routerLink="/login">Sign in</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>

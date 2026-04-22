@@ -1,0 +1,55 @@
+<div class="auth">
+  <aside
+    class="auth__promo"
+    style="background-image: url('https://kbtu.edu.kz/images/kbtu_front_build.jpg')"></aside>
+
+  <section class="auth__panel">
+    <div class="auth__card">
+      <h2 class="auth__title">Sign in</h2>
+      <p class="auth__desc">Welcome back. Use your KBTU credentials or username.</p>
+
+      <form (ngSubmit)="onSubmit()" #f="ngForm">
+        <label class="w-label">
+          Username
+          <input
+            type="text"
+            class="w-input"
+            name="username"
+            autocomplete="username"
+            required
+            [ngModel]="username()"
+            (ngModelChange)="username.set($event)" />
+        </label>
+
+        <label class="w-label auth__label-row">
+          Password
+          <input
+            type="password"
+            class="w-input"
+            name="password"
+            autocomplete="current-password"
+            required
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)" />
+        </label>
+
+        <div class="auth__forgot">Forgot password?</div>
+
+        @if (error()) {
+          <div class="auth__error">{{ error() }}</div>
+        }
+
+        <button
+          type="submit"
+          class="w-btn w-btn--lg w-btn--primary w-btn--full"
+          [disabled]="busy() || f.invalid">
+          {{ busy() ? 'Signing in…' : 'Sign in' }}
+        </button>
+
+        <div class="auth__switch">
+          No account yet? <a routerLink="/register">Sign up</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>

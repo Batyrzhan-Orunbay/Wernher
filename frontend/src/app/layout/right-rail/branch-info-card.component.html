@@ -1,0 +1,55 @@
+<app-rail-card>
+  @if (branch(); as b) {
+    <div class="bi__head">
+      <app-branch-avatar
+        [slug]="b.slug"
+        [name]="b.name"
+        [size]="40"
+        [official]="b.is_official" />
+      <div>
+        <div class="bi__name-row">
+          <div class="bi__name">{{ b.name }}</div>
+          @if (b.is_official) {
+            <span class="bi__check">
+              <app-icon name="check-badge" [size]="14" />
+            </span>
+          }
+        </div>
+        <div class="bi__slug">@{{ b.slug }}</div>
+      </div>
+    </div>
+
+    @if (b.description) {
+      <div class="bi__desc">{{ b.description }}</div>
+    }
+
+    <div class="bi__stats">
+      <div>
+        <div class="bi__stat-num">{{ membersLabel() }}</div>
+        <div class="bi__stat-lbl">Members</div>
+      </div>
+      <div>
+        <div class="bi__stat-num">{{ b.posts_count.toLocaleString() }}</div>
+        <div class="bi__stat-lbl">Posts</div>
+      </div>
+      <div>
+        <div class="bi__stat-num">{{ year() }}</div>
+        <div class="bi__stat-lbl">Created</div>
+      </div>
+    </div>
+
+    @if (canSubscribe()) {
+      @if (b.is_subscribed) {
+        <button
+          type="button"
+          class="w-btn w-btn--md w-btn--secondary w-btn--full"
+          (click)="toggleSubscribe.emit()">Joined</button>
+      } @else {
+        <button
+          type="button"
+          class="w-btn w-btn--md w-btn--primary w-btn--full"
+          (click)="toggleSubscribe.emit()">Join</button>
+      }
+    }
+  }
+</app-rail-card>

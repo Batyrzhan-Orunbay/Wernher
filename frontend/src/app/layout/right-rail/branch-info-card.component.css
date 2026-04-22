@@ -1,0 +1,43 @@
+.bi__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.bi__name-row { display: flex; align-items: center; gap: 4px; }
+.bi__name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.bi__check { color: var(--color-accent-500); display: inline-flex; }
+.bi__slug { font-size: 12px; color: var(--color-text-subtle); }
+
+.bi__desc {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 20px;
+  margin-bottom: 16px;
+}
+
+.bi__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.bi__stat-num {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.bi__stat-lbl {
+  font-size: 11px;
+  color: var(--color-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}

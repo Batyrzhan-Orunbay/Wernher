@@ -1,0 +1,89 @@
+<app-page-shell>
+  <div main class="w-col-640">
+    @if (error()) {
+      <p class="bd__error">{{ error() }}</p>
+    }
+
+    @if (branch(); as b) {
+      <section class="bd__hero">
+        <app-branch-avatar
+          [slug]="b.slug"
+          [name]="b.name"
+          [size]="72"
+          [official]="b.is_official" />
+        <div class="bd__hero-body">
+          <div class="bd__title-row">
+            <h1 class="bd__title">{{ b.name }}</h1>
+            @if (b.is_official) {
+              <span class="bd__check">
+                <app-icon name="check-badge" [size]="18" />
+              </span>
+            }
+          </div>
+          <div class="bd__slug">@{{ b.slug }}</div>
+          <div class="bd__meta">
+            {{ b.subscribers_count.toLocaleString() }} members · {{ b.posts_count }} posts
+          </div>
+        </div>
+        @if (isAuthenticated()) {
+          @if (b.is_subscribed) {
+            <button
+              type="button"
+              class="w-btn w-btn--md w-btn--secondary"
+              (click)="onToggleSubscribe()">Joined</button>
+          } @else {
+            <button
+              type="button"
+              class="w-btn w-btn--md w-btn--primary"
+              (click)="onToggleSubscribe()">Join</button>
+          }
+        }
+      </section>
+
+      @if (b.is_incognito) {
+        <div class="bd__notice">
+          <app-icon name="mask" [size]="16" />
+          <span>All posts in this branch are anonymous.</span>
+        </div>
+      }
+
+      <app-feed-tabs [tabs]="tabs" [active]="tab()" (change)="setTab($event)" />
+
+      @if (tab() === 'posts') {
+        <div class="bd__sort">
+          <app-chip [active]="sort() === '-score'" (clicked)="setSort('-score')">Hot</app-chip>
+          <app-chip [active]="sort() === '-created_at'" (clicked)="setSort('-created_at')">New</app-chip>
+        </div>
+
+        @if (loading()) {
+          <p class="bd__status">Loading…</p>
+        } @else if (!posts().length) {
+          <p class="bd__status">No posts yet in this branch.</p>
+        } @else {
+          @for (post of posts(); track post.id) {
+            <app-post-card [post]="post" (changed)="onPostChanged($event)" />
+          }
+        }
+      } @else {
+        <section class="w-card bd__about">
+          <h3 class="bd__about-title">About {{ b.name }}</h3>
+          <p class="bd__about-text">{{ b.description || 'No description.' }}</p>
+          @if (b.created_by) {
+            <p class="bd__about-text">
+              Created by <strong>&#64;{{ b.created_by.username }}</strong>
+            </p>
+          }
+        </section>
+      }
+    }
+  </div>
+
+  <ng-container rail>
+    @if (branch(); as b) {
+      <app-branch-info-card
+        [branch]="b"
+        [canSubscribe]="isAuthenticated()"
+        (toggleSubscribe)="onToggleSubscribe()" />
+    }
+  </ng-container>
+</app-page-shell>

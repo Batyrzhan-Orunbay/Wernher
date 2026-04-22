@@ -1,0 +1,36 @@
+.pb__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.pb__row--first { border-top: none; }
+
+.pb__meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.pb__title-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pb__title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.pb__check {
+  color: var(--color-accent-500);
+  display: inline-flex;
+}
+
+.pb__sub {
+  font-size: 12px;
+  color: var(--color-text-subtle);
+}

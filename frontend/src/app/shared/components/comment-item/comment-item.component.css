@@ -1,0 +1,148 @@
+.cm {
+  position: relative;
+}
+
+.cm--root { margin-top: 16px; }
+.cm--root:first-child { margin-top: 8px; }
+
+.cm__row {
+  display: flex;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background 150ms var(--ease-out);
+}
+
+.cm__row:hover {
+  background: var(--color-surface-muted);
+}
+
+.cm__avatar {
+  flex-shrink: 0;
+}
+
+.cm__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.cm__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.005em;
+}
+
+.cm__name:hover { text-decoration: underline; }
+
+.cm__name--anon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.cm__name--anon:hover { text-decoration: none; }
+
+.cm__handle,
+.cm__dot,
+.cm__time {
+  font-size: 13px;
+  color: var(--color-text-subtle);
+}
+
+.cm__anon-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-subtle);
+  background: var(--color-surface-muted);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.cm__text {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-text);
+  margin: 0 0 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cm__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -4px;
+}
+
+.cm__action {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.cm__action:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--color-text);
+}
+
+.cm__action--danger { color: var(--color-danger); }
+.cm__action--danger:hover:not(:disabled) {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.cm__editor { margin-bottom: 8px; }
+
+.cm__editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cm__reply {
+  margin-top: 10px;
+}
+
+.cm__error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-danger);
+}
+
+/* Threading: thin border-left on replies container */
+.cm__replies {
+  position: relative;
+  margin-left: 30px;
+  padding-left: 14px;
+  border-left: 1.5px solid var(--color-border);
+  margin-top: 2px;
+}
+
+.cm__replies > .cm {
+  margin-top: 4px;
+}
+
+/* Flatten deep threading: after depth 4, reduce indent */
+.cm__replies .cm__replies .cm__replies .cm__replies {
+  margin-left: 16px;
+  padding-left: 10px;
+}

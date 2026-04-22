@@ -1,0 +1,77 @@
+<nav class="sidebar">
+  <a
+    routerLink="/"
+    routerLinkActive="is-active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="sidebar__item">
+    <app-icon name="home" [size]="22" />
+    <span>Home</span>
+  </a>
+  <a
+    routerLink="/explore"
+    routerLinkActive="is-active"
+    class="sidebar__item">
+    <app-icon name="compass" [size]="22" />
+    <span>Explore</span>
+  </a>
+  <a
+    routerLink="/branches"
+    routerLinkActive="is-active"
+    class="sidebar__item">
+    <app-icon name="branch" [size]="22" />
+    <span>Branches</span>
+  </a>
+  @if (isAuthenticated()) {
+    <a
+      routerLink="/notifications"
+      routerLinkActive="is-active"
+      class="sidebar__item">
+      <app-icon name="bell" [size]="22" />
+      <span>Notifications</span>
+      <span class="sidebar__badge">3</span>
+    </a>
+    @if (currentUser(); as u) {
+      <a
+        [routerLink]="['/u', u.username]"
+        routerLinkActive="is-active"
+        class="sidebar__item">
+        <app-icon name="user" [size]="22" />
+        <span>Profile</span>
+      </a>
+    }
+  }
+
+  <div class="sidebar__sep"></div>
+
+  @if (isAuthenticated() && myBranches().length) {
+    <div class="sidebar__section-title">My branches</div>
+    @for (b of myBranches(); track b.id) {
+      <a
+        [routerLink]="['/b', b.slug]"
+        routerLinkActive="is-active"
+        class="sidebar__branch">
+        <app-branch-avatar
+          [slug]="b.slug"
+          [name]="b.name"
+          [size]="24"
+          [official]="b.is_official" />
+        <span>{{ b.name }}</span>
+        @if (b.is_official) {
+          <span class="sidebar__check">
+            <app-icon name="check-badge" [size]="12" />
+          </span>
+        }
+      </a>
+    }
+  }
+
+  <div class="sidebar__cta">
+    <button
+      type="button"
+      class="w-btn w-btn--md w-btn--secondary w-btn--full"
+      (click)="onNewBranch()">
+      <app-icon name="plus" [size]="16" />
+      New branch
+    </button>
+  </div>
+</nav>

@@ -1,0 +1,132 @@
+.post-card {
+  background: var(--color-surface);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  transition: box-shadow 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.post-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.post-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.post-card__dot { font-size: 13px; color: var(--color-text-subtle); }
+
+.post-card__author {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.post-card__author--anon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.post-card__anon-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-subtle);
+  background: var(--color-surface-muted);
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-left: 2px;
+}
+
+.post-card__time {
+  font-size: 13px;
+  color: var(--color-text-subtle);
+}
+
+.post-card__text {
+  display: block;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text);
+  letter-spacing: -0.005em;
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.post-card__media {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.post-card__media img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.post-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.post-card__action {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: background 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.post-card__action:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.post-card__action--static {
+  cursor: default;
+}
+.post-card__action--static:hover {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.post-card__action--more {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+  margin-left: auto;
+}
+
+.post-card__error {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-danger);
+}

@@ -1,0 +1,59 @@
+<app-page-shell>
+  <div main class="w-col-640">
+    @if (error()) {
+      <p class="pf__error">{{ error() }}</p>
+    }
+
+    @if (profile(); as u) {
+      <section class="pf__hero">
+        <div class="pf__top">
+          @if (u.avatar_url) {
+            <img class="pf__avatar pf__avatar--img" [src]="u.avatar_url" [alt]="u.display_name || u.username" />
+          } @else {
+            <div class="pf__avatar">{{ initial() }}</div>
+          }
+          <div class="pf__who">
+            <h1 class="pf__name">{{ u.display_name || u.username }}</h1>
+            <div class="pf__handle">@{{ u.username }}</div>
+            @if (u.bio) {
+              <div class="pf__bio">{{ u.bio }}</div>
+            }
+          </div>
+          @if (isSelf()) {
+            <button type="button" class="w-btn w-btn--md w-btn--secondary">Edit profile</button>
+          } @else {
+            <button type="button" class="w-btn w-btn--md w-btn--primary">Follow</button>
+          }
+        </div>
+        <div class="pf__stats">
+          <div><strong>{{ u.posts_count }}</strong> posts</div>
+          <div><strong>{{ u.comments_count }}</strong> comments</div>
+          <div>Joined {{ joinedLabel() }}</div>
+          <div class="pf__badge">
+            <app-icon name="sparkle" [size]="14" />
+            Top 3% in ML Club
+          </div>
+        </div>
+      </section>
+
+      <app-feed-tabs
+        [tabs]="tabs"
+        [active]="tab()"
+        (change)="setTab($event)" />
+
+      @if (loading()) {
+        <p class="pf__status">Loading…</p>
+      } @else if (!items().length) {
+        <p class="pf__status">No posts.</p>
+      } @else {
+        @for (post of items(); track post.id) {
+          <app-post-card [post]="post" (changed)="onPostChanged($event)" />
+        }
+      }
+    }
+  </div>
+
+  <ng-container rail>
+    <app-popular-branches />
+  </ng-container>
+</app-page-shell>

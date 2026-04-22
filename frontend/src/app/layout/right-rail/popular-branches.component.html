@@ -1,0 +1,36 @@
+<app-rail-card title="Popular branches" action="See all">
+  @for (b of items(); track b.id; let i = $index) {
+    <a
+      class="pb__row"
+      [class.pb__row--first]="i === 0"
+      [routerLink]="['/b', b.slug]">
+      <app-branch-avatar
+        [slug]="b.slug"
+        [name]="b.name"
+        [size]="36"
+        [official]="b.is_official" />
+      <div class="pb__meta">
+        <div class="pb__title-row">
+          <span class="pb__title">{{ b.name }}</span>
+          @if (b.is_official) {
+            <span class="pb__check">
+              <app-icon name="check-badge" [size]="13" />
+            </span>
+          }
+        </div>
+        <div class="pb__sub">{{ formatCount(b.subscribers_count) }} members</div>
+      </div>
+      @if (b.is_subscribed) {
+        <button
+          type="button"
+          class="w-btn w-btn--sm w-btn--secondary"
+          (click)="onJoin(b, $event)">Joined</button>
+      } @else {
+        <button
+          type="button"
+          class="w-btn w-btn--sm w-btn--dark"
+          (click)="onJoin(b, $event)">Join</button>
+      }
+    </a>
+  }
+</app-rail-card>
